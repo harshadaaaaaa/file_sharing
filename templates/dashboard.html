@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>My Files</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>Uploaded Files</h3>
+
+    <ul>
+        {% for file in files %}
+            <li>
+                {{ file[1] }}
+                <a href="/download/{{ file[0] }}">Download</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
